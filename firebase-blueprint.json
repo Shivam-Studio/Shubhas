@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "categories": {
+      "title": "Category",
+      "description": "Portfolio categories displayed in 3D selector",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "coverImage": { "type": "string" },
+        "tag": { "type": "string" },
+        "iconName": { "type": "string" },
+        "viewerType": { "type": "string" },
+        "order": { "type": "number" },
+        "hidden": { "type": "boolean" },
+        "featured": { "type": "boolean" }
+      },
+      "required": ["id", "title"]
+    },
+    "projects": {
+      "title": "Project",
+      "description": "Projects within portfolio categories",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "brandName": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "category": { "type": "string" },
+        "format": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "viewerType": { "type": "string" },
+        "metrics": { "type": "string" },
+        "brandNeed": { "type": "string" },
+        "whatBuilt": { "type": "string" },
+        "whyWorked": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "title", "categoryId"]
+    },
+    "inquiries": {
+      "title": "Inquiry",
+      "description": "Client contact form submissions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "brand": { "type": "string" },
+        "budget": { "type": "string" },
+        "service": { "type": "string" },
+        "message": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "name", "email"]
+    }
+  }
+}

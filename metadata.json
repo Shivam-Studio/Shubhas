@@ -1,0 +1,6 @@
+{
+  "name": "Subhash — Content Partner for Creators & Founders",
+  "description": "Portfolio and service platform for Subhash — end-to-end content creation, video editing, script writing, and brand strategy for creators and founders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
