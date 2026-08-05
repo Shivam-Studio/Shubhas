@@ -60,8 +60,14 @@ export const VelocityGallery: React.FC<{ onOpenContact?: () => void }> = () => {
     async function fetchPostersFromCode() {
       try {
         const [projRes, mediaRes] = await Promise.allSettled([
-          fetch("/api/projects").then((r) => r.json()),
-          fetch("/api/media").then((r) => r.json()),
+          fetch("/api/projects").then(async (r) => {
+            if (!r.ok || !r.headers.get("content-type")?.includes("application/json")) return [];
+            return r.json();
+          }),
+          fetch("/api/media").then(async (r) => {
+            if (!r.ok || !r.headers.get("content-type")?.includes("application/json")) return [];
+            return r.json();
+          }),
         ]);
 
         const fetched: PosterItem[] = [];
@@ -106,10 +112,9 @@ export const VelocityGallery: React.FC<{ onOpenContact?: () => void }> = () => {
     fetchPostersFromCode();
   }, []);
 
-  // Limit unique items per marquee row to prevent DOM node overload with large upload folders
-  const marqueePosters = posters.slice(0, 16);
-  const row1 = [...marqueePosters, ...marqueePosters, ...marqueePosters];
-  const row2 = [...marqueePosters].reverse();
+  // Triple items to ensure seamless infinite continuous marquee motion
+  const row1 = [...posters, ...posters, ...posters];
+  const row2 = [...posters].reverse();
   const row2Repeated = [...row2, ...row2, ...row2];
 
   return (
@@ -147,7 +152,7 @@ export const VelocityGallery: React.FC<{ onOpenContact?: () => void }> = () => {
           {/* ROW 1: Leftward Slowmatic Continuous Motion */}
           <div className="overflow-hidden w-full py-1">
             <motion.div
-              className="flex items-center gap-6 sm:gap-8 w-max whitespace-nowrap will-change-transform transform-gpu"
+              className="flex items-center gap-6 sm:gap-8 w-max whitespace-nowrap will-change-transform"
               animate={{ x: ["0%", "-33.333%"] }}
               transition={{
                 duration: 50,
@@ -167,8 +172,6 @@ export const VelocityGallery: React.FC<{ onOpenContact?: () => void }> = () => {
                     <img
                       src={item.image}
                       alt={item.title}
-                      loading="lazy"
-                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out filter brightness-95 group-hover:brightness-100"
                     />
 
@@ -187,7 +190,7 @@ export const VelocityGallery: React.FC<{ onOpenContact?: () => void }> = () => {
           {/* ROW 2: Rightward Slowmatic Continuous Motion */}
           <div className="overflow-hidden w-full py-1">
             <motion.div
-              className="flex items-center gap-6 sm:gap-8 w-max whitespace-nowrap will-change-transform transform-gpu"
+              className="flex items-center gap-6 sm:gap-8 w-max whitespace-nowrap will-change-transform"
               animate={{ x: ["-33.333%", "0%"] }}
               transition={{
                 duration: 55,
@@ -207,8 +210,6 @@ export const VelocityGallery: React.FC<{ onOpenContact?: () => void }> = () => {
                     <img
                       src={item.image}
                       alt={item.title}
-                      loading="lazy"
-                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out filter brightness-95 group-hover:brightness-100"
                     />
 
