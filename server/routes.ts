@@ -6,6 +6,8 @@ import { getDB, saveDB, logActivity, MediaFile, BlogArticle, ClientRecord, Inqui
 
 // Ensure upload directory exists
 const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads");
+const DIST_UPLOAD_DIR = path.join(process.cwd(), "dist", "uploads");
+
 if (!fs.existsSync(UPLOAD_DIR)) {
   fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 }
@@ -28,12 +30,18 @@ const upload = multer({
 });
 
 export function setupAdminRoutes(app: Express) {
-  // Serve uploaded files statically at /uploads/...
-  app.use("/uploads", (req, res, next) => {
-    // Enable CORS & caching headers for uploaded assets
-    res.setHeader("Access-Control-Allow-Origin", "*");
-    next();
-  }, express.static(UPLOAD_DIR));
+  // Serve uploaded files statically at /uploads/... from public/uploads & dist/uploads
+  app.use(
+    "/uploads",
+    (req, res, next) => {
+      // Enable CORS & caching headers for uploaded assets
+      res.setHeader("Access-Control-Allow-Origin", "*");
+      res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+      next();
+    },
+    express.static(UPLOAD_DIR),
+    express.static(DIST_UPLOAD_DIR)
+  );
 
   // --- AUTH ROUTES ---
   app.post("/api/auth/login", (req: Request, res: Response) => {

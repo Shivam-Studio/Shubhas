@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Maximize2, X, Sparkles } from "lucide-react";
+import { getImageUrl } from "../lib/images";
 
 export interface PosterItem {
   id: string;
@@ -170,7 +171,7 @@ export const VelocityGallery: React.FC<{ onOpenContact?: () => void }> = () => {
                   {/* Authentic Vertical Poster Aspect Ratio (3:4 ratio) */}
                   <div className="relative aspect-[3/4] w-full bg-zinc-900 overflow-hidden">
                     <img
-                      src={item.image}
+                      src={getImageUrl(item.image)}
                       alt={item.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out filter brightness-95 group-hover:brightness-100"
                     />
@@ -208,7 +209,7 @@ export const VelocityGallery: React.FC<{ onOpenContact?: () => void }> = () => {
                   {/* Authentic Vertical Poster Aspect Ratio (3:4 ratio) */}
                   <div className="relative aspect-[3/4] w-full bg-zinc-900 overflow-hidden">
                     <img
-                      src={item.image}
+                      src={getImageUrl(item.image)}
                       alt={item.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out filter brightness-95 group-hover:brightness-100"
                     />
@@ -261,7 +262,7 @@ export const VelocityGallery: React.FC<{ onOpenContact?: () => void }> = () => {
               className="relative max-w-4xl max-h-[88vh] w-full h-full flex items-center justify-center p-2"
             >
               <img
-                src={activeImage.image}
+                src={getImageUrl(activeImage.image)}
                 alt={activeImage.title}
                 className="max-w-full max-h-full object-contain rounded-2xl border border-white/15 shadow-[0_0_50px_rgba(0,0,0,0.9)]"
               />

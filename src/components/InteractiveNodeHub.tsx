@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { motion } from "motion/react";
 import { Box, Sparkles, CheckCircle2, Play, Pause, Volume2, VolumeX, Maximize } from "lucide-react";
+import { getImageUrl } from "../lib/images";
 
 interface NodeItem {
   id: string;
@@ -15,7 +16,11 @@ interface NodeItem {
 
 export const InteractiveNodeHub: React.FC = () => {
   // Candidate video sources to try in order
-  const videoCandidates = ["/uploads/workflow-hub.mp4", "/workflow-hub.mp4", "/uploads/video.mp4"];
+  const videoCandidates = [
+    getImageUrl("/uploads/workflow-hub.mp4"),
+    getImageUrl("/workflow-hub.mp4"),
+    getImageUrl("/uploads/video.mp4"),
+  ];
   const [candidateIndex, setCandidateIndex] = useState(0);
   const [hasVideo, setHasVideo] = useState<boolean>(true);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
